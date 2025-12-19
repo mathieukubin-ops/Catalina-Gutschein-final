@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gutschein – Catalina</title>
+  <style>
+    body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#f2f2f2;font-family:Georgia,serif;overflow:hidden}
+    .envelope{
+      position:relative;width:440px;height:300px;background:#e6d8c3;cursor:pointer;border-radius:16px;
+      box-shadow:0 20px 40px rgba(0,0,0,.2);perspective:1200px;
+      overflow: visible; /* allow the card to slide out */
+    }
+    .flap{position:absolute;top:0;left:0;width:100%;height:100%;background:#d4c2a5;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:.9s;z-index:3}
+    .envelope.open .flap{transform:rotateX(-180deg)}
+    .card{
+      position:absolute;left:50%;top:16px;transform:translate(-50%,38px);
+      width:calc(100% - 30px);height:calc(100% - 36px);
+      background:#fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+      opacity:0;transition:transform .9s, opacity .6s;text-align:center;
+      z-index:4; /* always above envelope body */
+      box-shadow:0 12px 24px rgba(0,0,0,0.12);
+      padding:14px;
+    }
+    .envelope.open .card{
+      transform:translate(-50%,-125px); /* slide further out so nothing is covered */
+      opacity:1;
+    }
+    .card img{max-width:92%;max-height:58%;border-radius:12px;box-shadow:0 10px 18px rgba(0,0,0,0.12)}
+    .hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#333}
+  </style>
+</head>
+<body>
+<div class="envelope" id="env">
+  <div class="flap"></div>
+  <div class="card">
+    <img src="fahrrad.png" alt="Fahrrad">
+    <h2>🎁 Gutschein für dein neues Fahrrad</h2>
+    <p>Alles Liebe zum Geburtstag, Catalina! 🚲✨</p>
+  </div>
+</div>
+<div class="hint">Umschlag antippen (Ton an 🔊)</div>
+
+<script>
+const env = document.getElementById('env');
+
+function speak(){
+  const s = window.speechSynthesis;
+  if(!s) return;
+  const u = new SpeechSynthesisUtterance(
+    "Happy birthday Catalina! Wir schenken dir ein neues Fahrrad, damit du wieder fast und furios bist."
+  );
+  u.lang = "de-DE";
+  s.cancel();
+  s.speak(u);
+}
+
+env.addEventListener('click', () => {
+  const willOpen = !env.classList.contains('open');
+  env.classList.toggle('open');
+  if(willOpen) speak();
+});
+</script>
+</body>
+</html>
